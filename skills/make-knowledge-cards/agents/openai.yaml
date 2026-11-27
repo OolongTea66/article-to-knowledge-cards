@@ -1,0 +1,36 @@
+# Agent 注册配置：make-knowledge-cards
+# 描述 Skill 的触发场景、能力边界与输出契约，供 Agent 运行时加载。
+name: make-knowledge-cards
+version: 0.1.0
+license: MIT
+description: 将本地 Markdown / TXT 文章提炼为 5～8 张结构化知识卡片（标题、核心知识、简明解释、例子或自测问题）；不抓取网页、不处理 PDF、不生成 Anki 包或图形界面。
+
+capabilities:
+  inputs:
+    - text/markdown
+    - text/plain
+  operations:
+    - extract-key-points
+    - deduplicate-knowledge
+    - format-knowledge-cards
+  outputs:
+    - markdown-cards
+
+limits:
+  unsupported:
+    - web-scraping
+    - pdf-parsing
+    - anki-package
+    - graphical-ui
+
+contract:
+  card_count:
+    min: 5
+    max: 8
+    allow_below_min_when_source_is_thin: true
+  card_fields:
+    - title
+    - core_knowledge
+    - explanation
+    - example_or_quiz
+  fidelity: source-only
